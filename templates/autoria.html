@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Autoría y contacto · SelfClassifier{% endblock %}
+{% block content %}
+<header class="intro">
+  <p class="eyebrow">SelfClassifier</p>
+  <h1>Autoría y contacto</h1>
+  {% include "_paginas.html" %}
+</header>
+
+<section class="pagina texto justificado">
+  <h2>Autoría</h2>
+  <p>
+    La distinción entre respuestas <b>consensuales y subconsensuales</b> es la clasificación
+    original de <b>Kuhn y McPartland (1954)</b>, que idearon el Twenty Statements Test en la
+    Universidad de Iowa.
+  </p>
+  <p>
+    Esa base fue <b>desagregada por Escobar</b> (1983, 1988; Escobar et al., 2015, 2018) en el
+    <b>sistema tridimensional</b> de sentido, referencia y atribución que aquí se emplea.
+  </p>
+  <p>
+    Los <b>diccionarios y su desarrollo</b>, así como el procedimiento de codificación
+    semiautomática con el que funciona esta aplicación, son obra de <b>Cristina Calvo López</b>,
+    y se elaboraron y validaron en <b>Calvo López (2024)</b>, donde compara la codificación
+    manual, la codificación con diccionarios y la clasificación automática con algoritmos.
+    Las referencias completas están en
+    <a href="{{ url_for('saber_mas') }}#referencias">El test y el sistema</a>.
+  </p>
+
+  <h2>Quién soy</h2>
+  <p>
+    <b>Cristina Calvo López.</b> Graduada en Sociología y Doctora en Ciencias Sociales (línea de
+    análisis sociológico) por la Universidad de Salamanca, y Máster en Ciencias Sociales por la
+    Universidad Carlos III de Madrid.
+  </p>
+  <p>
+    Soy Profesora Ayudante Doctora en el
+    <a href="https://www.uned.es/universidad/facultades/departamentos/sociologia-i-teoria-metodologia-y-cambio-social.html">Departamento
+    de Sociología I, Teoría, Metodología y Cambio Social</a> de la UNED, donde me especializo
+    en la metodología de las ciencias sociales, con un enfoque en el análisis, desarrollo y
+    aplicación de técnicas de aprendizaje automático, procesamiento del lenguaje natural y
+    análisis textual. También trabajo en el ámbito del diseño de encuestas y el estudio de la
+    identidad y la autodefinición en el mundo contemporáneo.
+  </p>
+
+  <h2>Contacto</h2>
+  <p>
+    Escríbeme a <a href="mailto:cristina.calvo@poli.uned.es">cristina.calvo@poli.uned.es</a>.
+    Los diccionarios han ido mejorando precisamente así, con los errores que alguien se molesta
+    en señalar.
+  </p>
+</section>
+
+{% include "_paginas_pie.html" %}
+{% endblock %}

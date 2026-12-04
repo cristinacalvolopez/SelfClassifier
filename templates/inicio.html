@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}SelfClassifier{% endblock %}
+{% block content %}
+<header class="hero">
+  <p class="eyebrow">Twenty Statements Test</p>
+  <h1>SelfClassifier</h1>
+  <p class="claim">¿Quieres saber más sobre ti y explorar tu identidad?</p>
+  <p class="lead">
+    Responde veinte veces a una sola pregunta, <b>«¿quién soy yo?»</b>, y esta aplicación
+    clasificará tus respuestas para mostrarte cómo te defines: por lo que haces, por los
+    grupos a los que perteneces, por cómo te valoras o por lo que aspiras a ser.
+  </p>
+  <div class="cta">
+    <a class="boton" href="{{ url_for('tst') }}">Comenzar TST</a>
+    <a class="boton secundario" href="{{ url_for('saber_mas') }}">Saber más</a>
+  </div>
+  <p class="hint">Son unos cinco minutos. Las respuestas no se guardan.</p>
+</header>
+
+<section class="card texto">
+  <h2>Qué es el Twenty Statements Test</h2>
+  <p>
+    El TST es el instrumento más clásico para el estudio de la identidad. Lo idearon
+    <b>Kuhn y McPartland (1954)</b> en la Universidad de Iowa, y consiste en algo muy simple:
+    una hoja con veinte líneas en blanco y una sola pregunta, <b>«¿quién soy yo?»</b>.
+  </p>
+  <p>
+    Lo que busca captar es la <b>autodefinición</b>, lo que en ciencias sociales se llama el
+    <i>self</i> o autoconcepto: la idea que cada persona tiene de sí misma y que pone en
+    palabras al describirse. Entender cómo se define la gente ayuda a entender qué valora,
+    con qué se identifica y cómo se sitúa ante los demás; por eso el test se ha usado durante
+    setenta años para estudiar la identidad en distintas culturas y generaciones.
+  </p>
+  <p>
+    Responder lleva unos minutos y no hay respuestas mejores ni peores: se trata de escribir
+    lo primero que se te ocurra, sin darle muchas vueltas.
+  </p>
+  <p>
+    Cuando termines, tus respuestas se clasificarán automáticamente con el sistema de
+    categorías de <b>Escobar (1983, 1988)</b>, desarrollado y validado por
+    <b>Calvo López (2024)</b> sobre una muestra de 5.808 personas de cinco países. Si te
+    interesa el detalle, mejor <a href="{{ url_for('saber_mas') }}">léelo después de
+    responder</a>.
+  </p>
+</section>
+
+{% include "_aviso.html" %}
+{% endblock %}

@@ -1,0 +1,29 @@
+# --- Diccionarios: privados, NO se publican -------------------------------------
+# Excel convertidos, correcciones, adiciones y listas de nombres
+data/*
+!data/README.md
+# Scripts de evaluación: contienen entradas de diccionario y leen el corpus privado
+evaluacion/
+# Salidas que incrustan los diccionarios
+web/
+compartir/
+*.zip
+*.app/
+diccionarios_excel/
+diccionarios_completos/
+*.xls
+*.xlsx
+*.dta
+*.sav
+*.pkl
+
+# --- Notas y entorno local ------------------------------------------------------
+NOTAS_INTERNAS.md
+*.code-workspace
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/

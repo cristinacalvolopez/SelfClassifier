@@ -1,0 +1,19 @@
+{% macro ayuda(texto, titulo="") -%}
+{%- if texto %}<span class="ayuda" tabindex="0" role="note"
+      aria-label="{{ titulo }}{% if titulo %}: {% endif %}{{ texto }}"><span class="marca">?</span><span
+      class="globo">{% if titulo %}<b>{{ titulo }}</b><br>{% endif %}{{ texto }}</span></span>{% endif -%}
+{%- endmacro %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}¿Quién soy yo?{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

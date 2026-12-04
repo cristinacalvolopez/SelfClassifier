@@ -1,0 +1,8 @@
+{# Pestañas de las tres páginas de documentación. #}
+<nav class="pestanas" aria-label="Documentación">
+  {% for p in paginas_doc %}
+  <a href="{{ p.url }}" class="pestana{% if pagina == p.id %} actual{% endif %}"
+     {% if pagina == p.id %}aria-current="page"{% endif %}>{{ p.nombre }}</a>
+  {% endfor %}
+  <a href="{{ url_for('inicio') }}" class="pestana inicio">← Volver al inicio</a>
+</nav>

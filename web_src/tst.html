@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Quién soy yo? · SelfClassifier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <section id="cuestionario">
+      <header class="intro">
+        <p class="eyebrow">SelfClassifier</p>
+        <h1>¿Quién soy yo?</h1>
+        <p class="lead">
+          A continuación encontrarás veinte líneas numeradas en blanco. Escribe en los espacios
+          en blanco veinte respuestas a la sencilla pregunta «¿quién soy?». Da veinte respuestas
+          diferentes a esta pregunta. Responde como si te estuvieras dando las respuestas a ti
+          mismo/a, no a otra persona. Escribe las respuestas en el orden en que se te ocurran.
+          No te preocupes por la lógica o la importancia, y complétala tan rápido como puedas.
+        </p>
+      </header>
+
+      <p class="error" id="error" role="alert" hidden>Escribe al menos una respuesta antes de terminar.</p>
+
+      <form class="tst-form" id="tst">
+        <ol class="lines" id="lineas"></ol>
+        <div class="actions">
+          <button type="submit">He acabado</button>
+          <a class="boton secundario" href="index.html">Cancelar</a>
+          <span class="hint">
+            Pulsa «He acabado» cuando quieras terminar. No hace falta rellenar las veinte.
+            Tus respuestas se analizan en tu propio dispositivo y no se envían a ningún sitio.
+          </span>
+        </div>
+      </form>
+
+      <aside class="aviso">
+      <p>
+        <b>Nada de lo que escribas se guarda.</b> Tus respuestas se analizan en tu propio
+        dispositivo y desaparecen en cuanto cierras la página: no salen de aquí, no se
+        almacenan en ningún sitio y no se recoge ningún otro dato tuyo. No hay registro, ni
+        cuentas, ni cookies, ni seguimiento de ningún tipo.
+      </p>
+      <p>
+        Esta aplicación es solo para <b>divertirse y explorar la propia autodefinición</b>. No
+        forma parte de ninguna investigación en curso, sus resultados no se recopilan y no debe
+        tomarse como un diagnóstico ni como una prueba psicológica.
+      </p>
+    </aside>
+    </section>
+
+    <section id="resultados" hidden></section>
+  </main>
+
+  <script src="data/diccionarios.js"></script>
+  <script src="data/ayudas.js"></script>
+  <script src="js/wordstat.js"></script>
+  <script src="js/sentido.js"></script>
+  <script src="js/clasificador.js"></script>
+  <script src="js/resultados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

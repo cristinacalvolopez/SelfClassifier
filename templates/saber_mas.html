@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}El test y el sistema · SelfClassifier{% endblock %}
+{% block content %}
+<header class="intro">
+  <p class="eyebrow">SelfClassifier</p>
+  <h1>El test y el sistema</h1>
+  <p class="lead">
+    Si todavía no has hecho el test, quizá te convenga hacerlo antes de leer esto: conocer
+    las categorías de antemano puede condicionar tus respuestas.
+  </p>
+  {% include "_paginas.html" %}
+</header>
+
+<section class="pagina texto justificado" id="tst">
+  <h2>Qué es el TST</h2>
+  <p>
+    El <b>Twenty Statements Test</b> (TST) es el instrumento más clásico para el estudio
+    empírico de la identidad. Lo desarrollaron <b>Kuhn y McPartland (1954)</b> en la
+    Universidad de Iowa, dentro del interaccionismo simbólico, y consiste en algo
+    deliberadamente simple: una hoja con <b>veinte líneas en blanco</b> en la que se pide a la
+    persona que responda a la pregunta <b>«¿quién soy yo?»</b>, en el orden en que se le
+    ocurran las respuestas, deprisa y como si se las diera a sí misma.
+  </p>
+  <p>
+    Esas condiciones no son un detalle de procedimiento. El test parte de la idea de que las
+    personas se definen a partir de su propio conocimiento, fruto de percibirse como objeto
+    (Mead, 1934), y de que en una respuesta espontánea afloran antes los aspectos más
+    centrales de la identidad: de ahí que el <b>orden importe</b>. Al ser una pregunta abierta,
+    tampoco impone las dimensiones con las que cada persona debe describirse.
+  </p>
+  <p>
+    Lo que recoge es la <b>autodefinición</b>: la práctica activa y reflexiva por la que alguien
+    expresa y configura su propia concepción del <i>self</i>. Entender cómo se define la gente
+    ayuda a entender sus motivaciones, sus valores y sus creencias, y cómo cada cual interpreta
+    la realidad, se sitúa en ella y se vincula con los demás.
+  </p>
+  <blockquote>
+    «Las identidades son una mezcla de significados interiorizados y expectativas de
+    comportamiento vinculadas a los roles sociales que ocupamos o deseamos ocupar».
+    <cite>Stryker (1968)</cite>
+  </blockquote>
+  <p>
+    Por eso el test se ha usado para comparar culturas individualistas y colectivistas, para
+    estudiar la identidad adolescente, la presentación del yo en internet o el efecto del
+    contexto y del entrevistador en lo que la gente dice de sí misma. <b>Calvo López (2024)</b>,
+    la investigación de la que proceden estos diccionarios, lo aplicó a <b>5.808 personas de
+    cinco países</b>: Chile, España, Reino Unido, Sudáfrica y Estados Unidos.
+  </p>
+</section>
+
+<section class="pagina texto justificado" id="codificacion">
+  <h2>La dificultad de codificar las respuestas</h2>
+  <p>
+    La virtud del TST es también su problema: al ser una pregunta abierta, <b>hay que
+    categorizar las respuestas</b> antes de poder analizarlas. Y esas respuestas son
+    especialmente ingratas para cualquier método automático: <b>muy breves</b>, de dos palabras
+    de media; <b>ambiguas</b>, porque la misma palabra cambia de categoría según la frase
+    («chica» es género en «soy una chica», pareja en «me gusta estar con mi chica» y
+    orientación sexual en «me atraen las chicas»); escritas <b>tal cual</b>, con faltas y
+    abreviaturas, porque corregirlas automáticamente cambiaba su sentido; y <b>muchísimas</b>,
+    más de 50.000 frases en una muestra de 5.808 personas.
+  </p>
+  <p>
+    <b>Calvo López (2024)</b> comparó los tres métodos posibles cuando ya se tiene un sistema
+    de categorías: la <b>codificación manual</b> (dos codificadores entrenados con ATLAS.ti), la
+    <b>codificación con diccionarios</b> (WordStat más combinación en Stata) y la
+    <b>clasificación automática supervisada</b> (algoritmos entrenados con respuestas ya
+    codificadas). Los tres se validaron con la κ de Cohen y contra una muestra codificada por
+    un experto.
+  </p>
+  <figure>
+    <img src="{{ url_for('static', filename='img/pasos-diccionarios.png') }}"
+         alt="Esquema de los pasos de la codificación con diccionarios: creación de los tres
+              diccionarios en WordStat, combinación en Stata, comprobaciones y definición final.">
+    <figcaption>Pasos de la codificación con diccionarios. Fuente: Calvo López (2024).</figcaption>
+  </figure>
+  <p>
+    Ganaron <b>los diccionarios</b>. No porque el ordenador entienda el lenguaje, sino porque la
+    codificación manual arrastra sesgos, cansancio y falta de consistencia en muestras grandes,
+    mientras que los algoritmos no logran capturar la complejidad semántica de frases tan
+    cortas ni la de un sistema de categorías tan detallado. Aun así, el análisis automático no
+    sustituye a la lectura atenta: la apoya, y siempre hay que validarlo.
+  </p>
+</section>
+
+<section class="pagina texto justificado" id="sistema">
+  <h2>El sistema de Escobar</h2>
+  <figure class="ancha">
+    <a href="{{ url_for('static', filename='img/sistema-completo.png') }}" target="_blank"
+       rel="noopener" title="Abrir el esquema a tamaño completo">
+      <img src="{{ url_for('static', filename='img/sistema-completo.png') }}"
+           alt="Esquema completo del sistema de codificación con las categorías de atribución,
+                sentido y referencias, y las relaciones entre ellas.">
+    </a>
+    <figcaption>
+      El sistema completo. Pulsa en el esquema para verlo a tamaño real.
+      Fuente: Calvo López (2024).
+    </figcaption>
+  </figure>
+  <p>
+    <b>Kuhn y McPartland (1954)</b> clasificaron las respuestas en dos grandes tipos:
+    <b>consensuales</b>, que se entienden sin explicación porque remiten a grupos y categorías
+    socialmente reconocidos, y <b>subconsensuales</b>, que necesitarían una aclaración de quien
+    las escribe. <b>Escobar (1983, 1988)</b> revisó los problemas metodológicos del test y
+    desagregó esa distinción en <b>tres dimensiones</b> que se codifican a la vez, porque son
+    casi independientes entre sí:
+  </p>
+  <table class="glosario-tabla">
+    <thead><tr><th>Dimensión</th><th>Qué recoge</th><th>En «soy buena madre»</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="nombre">Sentido</td>
+        <td>Qué dice la frase en conjunto, con sus sustantivos, adjetivos y verbos. Es el
+            criterio más clásico, el que continúa la distinción de Kuhn y McPartland.</td>
+        <td class="ejemplo">Autoevaluación</td>
+      </tr>
+      <tr>
+        <td class="nombre">Referencia</td>
+        <td>Las entidades que se mencionan explícitamente. Son los indicadores del componente
+            social de la identidad: con qué se ancla la persona.</td>
+        <td class="ejemplo">Familiar: «madre»</td>
+      </tr>
+      <tr>
+        <td class="nombre">Atribución</td>
+        <td>Los adjetivos calificativos, siempre que se refieran a quien responde. Son los
+            rasgos que la persona se atribuye a sí misma.</td>
+        <td class="ejemplo">Calificativo: «buena»</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Las tres se combinan después con unas reglas de compatibilidad: una frase solo es consensual
+    si aporta referencias y ningún adjetivo, y basta un adjetivo referido a uno mismo para que
+    pase a ser una autoevaluación. El detalle de cada código está en
+    <a href="{{ url_for('categorias') }}">Las categorías</a>.
+  </p>
+</section>
+
+<section class="pagina texto justificado" id="app">
+  <h2>Cómo clasifica la aplicación</h2>
+  <p>
+    Con esos mismos diccionarios, sin inteligencia artificial de por medio, y de forma
+    <b>transparente</b>: en los resultados aparece siempre el motivo de cada clasificación, es
+    decir, qué entrada del diccionario o qué regla de contexto la ha decidido. Sus límites son
+    los de cualquier codificación automática: la ironía, los juegos de palabras y las
+    expresiones que no estén en los diccionarios se le escapan.
+  </p>
+</section>
+
+<section class="pagina texto" id="referencias">
+  <h2>Referencias</h2>
+  <ul class="referencias">
+    <li>
+      Calvo López, C. (2024). <i>Autodefinición y modernización: la identidad entre el
+      individualismo y la globalización</i> [Tesis doctoral, Universidad de Salamanca].
+      <a href="https://doi.org/10.14201/gredos.158811">https://doi.org/10.14201/gredos.158811</a>
+    </li>
+    <li>
+      Escobar Mercado, M. (1983). La autoidentidad. Problemas metodológicos del
+      <i>Twenty Statements Test</i>. <i>Revista Española de Investigaciones Sociológicas</i>,
+      23, 31-52.
+      <a href="https://reis.cis.es/index.php/reis/article/view/2310">https://reis.cis.es/index.php/reis/article/view/2310</a>
+    </li>
+    <li>
+      Escobar Mercado, M. (1988). <i>La identidad social del parado</i>. Ministerio de Trabajo
+      y Seguridad Social.
+    </li>
+    <li>
+      Escobar, M., Montes, E., y Sánchez-Sierra, M. (2015). Sentido, referencia y atribución en
+      las descripciones personales. Una nueva perspectiva del TST. <i>Revista Española de
+      Sociología</i>, 24, 25-41.
+      <a href="https://recyt.fecyt.es/index.php/res/article/view/65420">https://recyt.fecyt.es/index.php/res/article/view/65420</a>
+    </li>
+    <li>
+      Escobar, M., Barbero, I., y Sánchez-Sierra, M. (2018). La influencia de la situación y el
+      entrevistador en la expresión de la identidad personal. <i>Revista Internacional de
+      Sociología</i>, 76(3), e101.
+      <a href="https://doi.org/10.3989/ris.2018.76.3.16.179">https://doi.org/10.3989/ris.2018.76.3.16.179</a>
+    </li>
+    <li>
+      Kuhn, M. H., y McPartland, T. S. (1954). An empirical investigation of self-attitudes.
+      <i>American Sociological Review</i>, 19(1), 68-76.
+      <a href="https://www.jstor.org/stable/2088175">https://www.jstor.org/stable/2088175</a>
+    </li>
+    <li>
+      Mead, G. H. (1934). <i>Mind, self and society</i>. University of Chicago Press.
+    </li>
+    <li>
+      Stryker, S. (1968). Identity salience and role performance. <i>Journal of Marriage and
+      the Family</i>, 30(4), 558-564.
+    </li>
+  </ul>
+</section>
+
+{% include "_paginas_pie.html" %}
+{% endblock %}

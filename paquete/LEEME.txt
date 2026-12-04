@@ -1,0 +1,124 @@
+﻿TST CLASIFICADOR
+Clasificación de respuestas al "¿Quién soy yo?" con los diccionarios de WordStat
+================================================================================
+
+Aplicación para contestar al Twenty Statements Test y ver al momento la
+clasificación de cada respuesta en las tres dimensiones del sistema de Escobar:
+sentido, referencias y atributos.
+
+Funciona en tu ordenador: no se conecta a ningún servidor externo y no guarda
+las respuestas.
+
+
+1. CÓMO ABRIRLA EN WINDOWS
+--------------------------
+
+ a) Descomprime el .zip: clic derecho > "Extraer todo".
+    No la ejecutes desde dentro del .zip.
+
+ b) Necesitas Python 3.9 o superior. Si no lo tienes:
+    - Descárgalo de https://www.python.org/downloads/
+    - Durante la instalación, MARCA la casilla "Add python.exe to PATH".
+
+ c) Doble clic en INICIAR_WINDOWS.bat
+
+    - La primera vez tarda unos minutos, porque instala lo necesario. Hace falta
+      conexión a Internet.
+    - Se abre una ventana negra y después el navegador en http://127.0.0.1:5050
+    - Para cerrar la aplicación, cierra la ventana negra.
+
+ Si Windows muestra "Windows protegió su PC", pulsa "Más información" >
+ "Ejecutar de todas formas". Aparece porque el archivo no está firmado.
+
+ En Mac: doble clic en iniciar_mac.command (o clic derecho > Abrir).
+
+
+2. QUÉ MUESTRA
+--------------
+
+ - Resumen:
+   · número de frases, % de frases con atributo y % de frases con referencia;
+   · distribución del SENTIDO por grupo y categoría, con n y %;
+   · REFERENCIAS por familia y subcategoría;
+   · ATRIBUTOS encontrados.
+
+ - Análisis de cada frase:
+   · sentido y MOTIVO de la clasificación (qué entrada del diccionario o qué
+     regla se ha aplicado);
+   · referencias, con el texto que las activó;
+   · atributos, con sus modificadores ("no", "muy", "poco"...).
+
+
+3. CÓMO CLASIFICA
+-----------------
+
+ Criterios de la tesis de Cristina Calvo López (apartados 9.3 y 11.3).
+
+ Atributos y referencias: se buscan con sus diccionarios, reproduciendo la
+ sintaxis de WordStat:
+   - expresiones de varias palabras;
+   - comodines * y ?;
+   - variantes [OÓ];
+   - expresiones regulares ~^...$;
+   - reglas NOT / NOT AFTER / AND con ámbito de cláusula.
+
+ Sentido: reproduce el proceso original en Stata (1a.CreacionSentido.do). Los
+ tres diccionarios marcan la frase y después se resuelven los solapamientos:
+   1. Las listas de exclusión actúan sobre la frase completa (EX_ATRIBUTO anula
+      los atributos, EX_RE las referencias y EX_SENTIDO fuerza autoevaluación).
+   2. Las consensuales (física, activa, colectiva, general) salen de las
+      referencias solo si la frase no tiene ninguna categoría subconsensual.
+   3. Cascada de dominancia: el diccionario de sentido anula el atributo; luego
+      dominan evasión, aspiración, creencia, preferencia, sobre otros, relato y
+      propiedad.
+   4. Si no queda ninguna categoría, la frase es EVASIÓN.
+
+ Diccionarios:
+   - carpeta diccionarios_completos: los tres diccionarios tal como los usa la
+     aplicación (Atributos_new, Referencias_new, Sentido_new), con una hoja
+     "Cambios" que explica cada corrección y adición;
+   - carpeta diccionarios_excel: los Excel originales de los que se parte.
+ Las correcciones y adiciones están en la carpeta data (archivos .csv): nombres
+ de pila del INE, criterios del libro de códigos de sentido y lo aprendido al
+ comparar con el corpus de la tesis y con las codificaciones de expertos e IA.
+
+
+4. DECISIONES PARA COMENTAR
+---------------------------
+
+ a) Manda el libro de códigos de sentido (y el manual de la tesis) sobre la
+    práctica de los codificadores: por ejemplo, "Soy feliz" es autoestima y
+    "Me gusta estar con mis amigos" es autoevaluación social.
+
+ b) Subtipos. Los diccionarios no distinguen los subtipos de autoevaluación
+    (intelectual, social...). Sí se distinguen física, activa y colectiva.
+
+ c) Detalles técnicos:
+    - la opción /A de las reglas de WordStat se ignora;
+    - las tildes cuentan en sentido y referencias, igual que en WordStat; los
+      nombres de pila y las entradas nuevas admiten las dos formas.
+
+
+5. SI QUIERES MODIFICAR LOS DICCIONARIOS
+---------------------------------------
+
+ 1. Edita los Excel de la carpeta diccionarios_excel (o los .csv de data). Conserva el formato .xls
+    y las columnas.
+ 2. Borra la carpeta "data".
+ 3. Vuelve a abrir la aplicación con INICIAR_WINDOWS.bat. Los diccionarios se
+    regeneran solos.
+
+
+6. CONTENIDO DE LA CARPETA
+--------------------------
+
+ INICIAR_WINDOWS.bat     lanzador para Windows
+ iniciar_mac.command     lanzador para Mac
+ app.py                  servidor web local
+ tst\wordstat.py         motor de búsqueda con la sintaxis de WordStat
+ tst\classifier.py       reglas de las tres dimensiones y resumen
+ data\                   diccionarios convertidos a JSON
+ diccionarios_excel\     diccionarios originales (.xls)
+ build_dictionaries.py   convierte los Excel en JSON
+ templates\, static\     páginas de la aplicación
+ tests\                  pruebas automáticas

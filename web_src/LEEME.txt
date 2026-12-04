@@ -1,0 +1,28 @@
+SELFCLASSIFIER — versión web
+============================
+
+Esta carpeta es un sitio web estático: no necesita servidor de aplicaciones, ni Python,
+ni base de datos. Todo el análisis ocurre en el navegador de quien responde, así que las
+respuestas NO se envían a ningún sitio ni se guardan.
+
+PARA PUBLICARLO
+  Copia el contenido de esta carpeta a una ruta del servidor web, por ejemplo
+  /var/www/html/selfclassifier/, y enlaza a index.html. No hace falta configurar nada más.
+  Conviene servirlo por HTTPS, como cualquier otra página.
+
+PARA PROBARLO SIN SERVIDOR
+  Doble clic en index.html: funciona igual abriéndolo como archivo local.
+
+CONTENIDO
+  index.html        portada
+  tst.html          cuestionario y resultados
+  saber-mas.html    el test, la codificación, el sistema de Escobar y las referencias
+  categorias.html   glosario de todos los códigos
+  autoria.html      autoría, quién soy y contacto
+  css/, img/        estilos e imágenes
+  js/               el clasificador (motor de diccionarios traducido a JavaScript)
+  data/             los tres diccionarios y los textos de ayuda
+
+PARA REGENERARLO
+  Desde tst_app/:  .venv/bin/python crear_web.py
+  El código fuente de las páginas y del motor está en tst_app/web_src/.

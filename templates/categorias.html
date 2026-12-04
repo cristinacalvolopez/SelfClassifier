@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "base.html" import ayuda %}
+{% block title %}Las categorías · SelfClassifier{% endblock %}
+{% block content %}
+<header class="intro">
+  <p class="eyebrow">SelfClassifier</p>
+  <h1>Las categorías</h1>
+  <p class="lead">
+    Glosario de consulta: los códigos con los que se clasifica cada frase, en las tres
+    dimensiones del sistema de Escobar. Son los mismos que aparecen en tus resultados.
+  </p>
+  {% include "_paginas.html" %}
+</header>
+
+<section class="pagina">
+  <h2>Sentido</h2>
+  <p class="nota">
+    Es el contenido del enunciado completo y cada frase recibe una sola categoría. La división
+    en consensuales y subconsensuales es la de Kuhn y McPartland (1954).
+  </p>
+  <table class="glosario-tabla">
+    <thead><tr><th>Categoría</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
+    {% for grupo, filas in categorias_sentido %}
+    <tbody>
+      <tr class="group"><th colspan="3">{{ grupo }}</th></tr>
+      {% for fila in filas %}
+      <tr>
+        <td class="nombre">{{ fila.categoria }}</td>
+        <td>{{ fila.que_es }}</td>
+        <td class="ejemplo">{{ fila.ejemplo }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="pagina">
+  <h2>Referencias</h2>
+  <p class="nota">
+    Son las entidades que la frase menciona, la parte sustantiva del enunciado. Una misma
+    frase puede tener varias, y cada una se codifica por separado.
+  </p>
+  <table class="glosario-tabla">
+    <thead><tr><th>Familia</th><th>Qué incluye</th></tr></thead>
+    <tbody>
+      {% for fila in categorias_referencias %}
+      <tr><td class="nombre">{{ fila.familia }}</td><td>{{ fila.que_es }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="nota">
+    Las familias familiares, grupales, activas y sociales son las que dan <b>anclaje</b>:
+    cuánto se define la persona por su posición social. Las dos primeras cuentan como anclaje
+    primario y las demás como secundario.
+  </p>
+</section>
+
+<section class="pagina">
+  <h2>Atributos</h2>
+  <p>{{ ayuda_atributos }}</p>
+  <p class="nota">
+    El diccionario reúne más de dos mil, y detecta además los matices que los acompañan:
+    negaciones y grados como «no», «muy» o «poco». Escobar (2018) propone agruparlos en siete
+    tipos: anímico, autoestima, carácter, estético, intelectual, económico-práctico y social.
+  </p>
+</section>
+
+{% include "_paginas_pie.html" %}
+{% endblock %}

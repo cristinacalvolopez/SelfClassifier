@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}¿Quién soy yo? · SelfClassifier{% endblock %}
+{% block content %}
+<header class="intro">
+  <p class="eyebrow">SelfClassifier</p>
+  <h1>¿Quién soy yo?</h1>
+  <p class="lead">
+    A continuación encontrarás veinte líneas numeradas en blanco. Escribe en los espacios en
+    blanco veinte respuestas a la sencilla pregunta «¿quién soy?». Da veinte respuestas
+    diferentes a esta pregunta. Responde como si te estuvieras dando las respuestas a ti
+    mismo/a, no a otra persona. Escribe las respuestas en el orden en que se te ocurran.
+    No te preocupes por la lógica o la importancia, y complétala tan rápido como puedas.
+  </p>
+</header>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ url_for('results') }}" class="tst-form" id="tst">
+  <ol class="lines">
+    {% for i in range(1, n_lines + 1) %}
+    <li>
+      <label for="r{{ i }}" class="num">{{ i }}</label>
+      <input id="r{{ i }}" name="r{{ i }}" type="text" autocomplete="off"
+             {% if i == 1 %}autofocus{% endif %} placeholder="Soy…">
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="actions">
+    <button type="submit">He acabado</button>
+    <a class="boton secundario" href="{{ url_for('inicio') }}">Cancelar</a>
+    <span class="hint">Pulsa «He acabado» cuando quieras terminar. No hace falta rellenar las veinte.</span>
+  </div>
+</form>
+
+{% include "_aviso.html" %}
+
+<script>
+  // El Enter pasa a la línea siguiente en vez de enviar el cuestionario.
+  const form = document.getElementById("tst");
+  const campos = [...form.querySelectorAll("input[type=text]")];
+  campos.forEach((campo, i) => {
+    campo.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        (campos[i + 1] || form.querySelector("button[type=submit]")).focus();
+      }
+    });
+  });
+</script>
+{% endblock %}

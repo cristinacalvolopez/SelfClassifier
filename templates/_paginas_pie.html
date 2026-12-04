@@ -1,0 +1,13 @@
+{# Al pie: las otras dos páginas, con una línea que dice qué hay en cada una. #}
+<nav class="siguientes" aria-label="Seguir leyendo">
+  <p class="titulo">Seguir leyendo</p>
+  <div class="tarjetas">
+    {% for p in paginas_doc if pagina != p.id %}
+    <a class="tarjeta" href="{{ p.url }}">
+      <span class="nombre">{{ p.nombre }}</span>
+      <span class="descripcion">{{ p.descripcion }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <a class="volver-inicio" href="{{ volver_a or url_for('inicio') }}">← Volver</a>
+</nav>
