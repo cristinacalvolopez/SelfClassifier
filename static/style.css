@@ -58,6 +58,11 @@ b { font-weight: 600; }
   justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: .6rem;
 }
 .marca-sitio { color: var(--ink); text-decoration: none; font-size: 1.2rem; font-weight: 600; }
+/* Logo: los tres cuadrados de las dimensiones (static/img/logo.svg) */
+.logo { display: inline-flex; gap: .16rem; margin-right: .5rem; vertical-align: .05em; }
+.logo i { width: .55rem; height: .55rem; background: var(--sentido); }
+.logo i:nth-child(2) { background: var(--referencias); }
+.logo i:nth-child(3) { background: var(--atributos); }
 .cabecera nav { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: .9rem; }
 .cabecera nav a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
 

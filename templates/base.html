@@ -10,11 +10,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}¿Quién soy yo?{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
 </head>
 <body>
   <header class="cabecera">
     <div class="barra">
-      <a class="marca-sitio" href="{{ url_for('inicio') }}">SelfClassifier</a>
+      <a class="marca-sitio" href="{{ url_for('inicio') }}"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>SelfClassifier</a>
       <nav aria-label="Principal">
         <a href="{{ url_for('tst') }}"{% if pagina == "tst" %} aria-current="page"{% endif %}>Cuestionario</a>
         {% for p in paginas_doc %}
