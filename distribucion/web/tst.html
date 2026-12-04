@@ -7,18 +7,36 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Cabecera y pie: copia de templates/base.html. Si cambian allí, cámbialos aquí. -->
+  <header class="cabecera">
+    <div class="barra">
+      <a class="marca-sitio" href="index.html">SelfClassifier</a>
+      <nav aria-label="Principal">
+        <a href="tst.html" aria-current="page">Cuestionario</a>
+        <a href="saber-mas.html">El test y el sistema</a>
+        <a href="categorias.html">Las categorías</a>
+        <a href="autoria.html">Autoría y contacto</a>
+      </nav>
+    </div>
+  </header>
+
   <main class="page">
 
     <section id="cuestionario">
       <header class="intro">
-        <p class="eyebrow">SelfClassifier</p>
         <h1>¿Quién soy yo?</h1>
-        <p class="lead">
+        <p>
           A continuación encontrarás veinte líneas numeradas en blanco. Escribe en los espacios
           en blanco veinte respuestas a la sencilla pregunta «¿quién soy?». Da veinte respuestas
           diferentes a esta pregunta. Responde como si te estuvieras dando las respuestas a ti
           mismo/a, no a otra persona. Escribe las respuestas en el orden en que se te ocurran.
           No te preocupes por la lógica o la importancia, y complétala tan rápido como puedas.
+        </p>
+        <p class="hint">
+          Pulsa «He acabado» cuando quieras terminar; no hace falta rellenar las veinte. Cada frase
+          se clasificará por su <span class="dims"><span class="dim dim-sentido" aria-hidden="true"></span>sentido</span>,
+          sus <span class="dims"><span class="dim dim-referencias" aria-hidden="true"></span>referencias</span>
+          y sus <span class="dims"><span class="dim dim-atributos" aria-hidden="true"></span>atributos</span>.
         </p>
       </header>
 
@@ -28,31 +46,37 @@
         <ol class="lines" id="lineas"></ol>
         <div class="actions">
           <button type="submit">He acabado</button>
-          <a class="boton secundario" href="index.html">Cancelar</a>
-          <span class="hint">
-            Pulsa «He acabado» cuando quieras terminar. No hace falta rellenar las veinte.
-            Tus respuestas se analizan en tu propio dispositivo y no se envían a ningún sitio.
-          </span>
+          <a class="enlace-accion" href="index.html">Cancelar</a>
         </div>
       </form>
 
       <aside class="aviso">
-      <p>
-        <b>Nada de lo que escribas se guarda.</b> Tus respuestas se analizan en tu propio
-        dispositivo y desaparecen en cuanto cierras la página: no salen de aquí, no se
-        almacenan en ningún sitio y no se recoge ningún otro dato tuyo. No hay registro, ni
-        cuentas, ni cookies, ni seguimiento de ningún tipo.
-      </p>
-      <p>
-        Esta aplicación es solo para <b>divertirse y explorar la propia autodefinición</b>. No
-        forma parte de ninguna investigación en curso, sus resultados no se recopilan y no debe
-        tomarse como un diagnóstico ni como una prueba psicológica.
-      </p>
-    </aside>
+        <p>
+          <b>Nada de lo que escribas se guarda.</b> Tus respuestas se analizan en tu propio
+          dispositivo y desaparecen en cuanto cierras la página: no salen de aquí, no se
+          almacenan en ningún sitio y no se recoge ningún otro dato tuyo. No hay registro, ni
+          cuentas, ni cookies, ni seguimiento de ningún tipo.
+        </p>
+        <p>
+          Esta aplicación es solo para <b>divertirse y explorar la propia autodefinición</b>. No
+          forma parte de ninguna investigación en curso, sus resultados no se recopilan y no debe
+          tomarse como un diagnóstico ni como una prueba psicológica.
+        </p>
+      </aside>
     </section>
 
     <section id="resultados" hidden></section>
   </main>
+
+  <footer class="pie">
+    <div class="contenido">
+      <div id="pie-resultados" hidden></div>
+      <p class="creditos">
+        <span>SelfClassifier · {{FECHA_REVISION}}</span>
+        <span>Test de Kuhn y McPartland (1954) · sistema de Escobar (1983) · diccionarios de Calvo López (2024)</span>
+      </p>
+    </div>
+  </footer>
 
   <script src="data/diccionarios.js"></script>
   <script src="data/ayudas.js"></script>

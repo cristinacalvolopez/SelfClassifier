@@ -12,8 +12,30 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <header class="cabecera">
+    <div class="barra">
+      <a class="marca-sitio" href="{{ url_for('inicio') }}">SelfClassifier</a>
+      <nav aria-label="Principal">
+        <a href="{{ url_for('tst') }}"{% if pagina == "tst" %} aria-current="page"{% endif %}>Cuestionario</a>
+        {% for p in paginas_doc %}
+        <a href="{{ p.url }}"{% if pagina == p.id %} aria-current="page"{% endif %}>{{ p.nombre }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
   <main class="page">
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="pie">
+    <div class="contenido">
+      {% block pie %}{% endblock %}
+      <p class="creditos">
+        <span>SelfClassifier · {{ fecha_revision }}</span>
+        <span>Test de Kuhn y McPartland (1954) · sistema de Escobar (1983) · diccionarios de Calvo López (2024)</span>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>

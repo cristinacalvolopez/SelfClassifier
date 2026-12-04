@@ -1,57 +1,65 @@
 {% extends "base.html" %}
 {% from "base.html" import ayuda %}
-{% block title %}Clasificación · ¿Quién soy yo?{% include "_aviso.html" %}
-{% endblock %}
+{% block title %}Clasificación · ¿Quién soy yo?{% endblock %}
 {% block content %}
-<header class="intro">
-  <p class="eyebrow">SelfClassifier · resultados</p>
-  <h1>Clasificación de tus respuestas</h1>
-  <p class="lead">Sistema de Escobar en tres dimensiones: sentido, referencias y atributos.</p>
-  <div class="cta">
-    <a class="boton secundario" href="{{ url_for('tst') }}">Responder de nuevo</a>
-    <a class="boton secundario" href="{{ url_for('categorias') }}">Las categorías</a>
-    <a class="boton secundario" href="{{ url_for('saber_mas') }}">El test y el sistema</a>
-  </div>
-</header>
+{% set n = resumen.n_frases %}
+<h1>Clasificación de tus respuestas</h1>
 
-<section class="stats">
-  {% set cifras = [
-      (resumen.n_frases, "frases", ""),
-      (resumen.consensual.pct|es ~ "%", "consensuales", "%"),
-      (resumen.subconsensual.pct|es ~ "%", "subconsensuales", "%"),
-      (resumen.atributos.pct_frases|es ~ "%", "frases con atributo", "%"),
-      (resumen.referencias.pct_frases|es ~ "%", "frases con referencia", "%")] %}
-  {% for valor, etiqueta, _ in cifras %}
-  <div class="stat">
-    <span class="value">{{ valor }}</span>
-    <span class="label">{{ etiqueta }}{{ ayuda(ayudas_cifras[etiqueta], etiqueta) }}</span>
+<div class="resumen">
+  <div class="texto">
+    <p>
+      Has escrito {{ n|letras }} {{ "frase" if n == 1 else "frases" }}.
+      {{ resumen.consensual.n|letras|capitalize }} {{ "es consensual" if resumen.consensual.n <= 1 else "son consensuales" }}
+      ({{ resumen.consensual.pct|es }}&nbsp;%){{ ayuda(ayudas_cifras["consensuales"], "Consensuales") }}
+      y {{ resumen.subconsensual.n|letras }} {{ "subconsensual" if resumen.subconsensual.n <= 1 else "subconsensuales" }}
+      ({{ resumen.subconsensual.pct|es }}&nbsp;%){{ ayuda(ayudas_cifras["subconsensuales"], "Subconsensuales") }}.
+      {% set con_ref = resumen.referencias.frases_con_referencia %}{% set con_atr = resumen.atributos.frases_con_atributo %}
+      {%- if con_ref %} {{ con_ref|letras|capitalize }} {{ "menciona" if con_ref == 1 else "mencionan" }} alguna entidad social{% else %} Ninguna menciona entidades sociales{% endif %}
+      {%- if con_atr %} y {{ con_atr|letras }} {{ "contiene" if con_atr == 1 else "contienen" }} algún atributo.{% else %} y ninguna contiene atributos.{% endif %}
+    </p>
+    <p>
+      Cada frase se ha clasificado en las tres dimensiones del sistema de Escobar, que resume
+      la figura. Abajo tienes el recuento de cada una y, al final, la clasificación frase a
+      frase con el motivo de cada decisión.
+    </p>
+    <p class="enlace-accion">
+      <a href="{{ url_for('tst') }}">Responder de nuevo</a> ·
+      <a href="{{ url_for('categorias') }}">Qué significa cada categoría</a>
+    </p>
   </div>
-  {% endfor %}
-</section>
+  <figure>
+    <a href="{{ url_for('static', filename='img/sistema-tridimensional.png') }}" target="_blank"
+       title="Abrir la figura a tamaño completo"><img src="{{ url_for('static', filename='img/sistema-tridimensional.png') }}"
+         alt="Esquema del sistema de codificación tridimensional: referencia (sustantivos), atributo (adjetivos) y sentido (contenido de los enunciados)."></a>
+    <figcaption><i>Figura 1.</i> El sistema de codificación tridimensional. Fuente: Calvo López (2024).</figcaption>
+  </figure>
+</div>
 
-<section class="card">
-  <h2>Sentido</h2>
+<section class="bloque estrecho">
+  <h2><span class="dim dim-sentido" aria-hidden="true"></span>Sentido</h2>
+  <p class="titulo-tabla">Tabla 1. <i>Distribución de las frases según su sentido</i></p>
   <table class="dist">
-    <thead><tr><th>Categoría</th><th class="num">n</th><th class="num">%</th><th class="bar-col"></th></tr></thead>
+    <thead><tr><th>Categoría</th><th class="num">n</th><th class="num">%</th></tr></thead>
     {% for g in resumen.sentido %}
     <tbody>
-      <tr class="group"><th>{{ g.grupo }}{{ ayuda(g.ayuda, g.grupo) }}</th><td class="num">{{ g.n }}</td><td class="num">{{ g.pct|es }}</td>
-        <td class="bar-col"><span class="bar" style="width: {{ g.pct }}%"></span></td></tr>
+      <tr class="group"><th>{{ g.grupo }}{{ ayuda(g.ayuda, g.grupo) }}</th><td class="num">{{ g.n }}</td><td class="num">{{ g.pct|es }}</td></tr>
       {% for c in g.categorias %}
-      <tr class="{{ 'zero' if not c.n }}"><td class="sub">{{ c.categoria }}{{ ayuda(c.ayuda, c.categoria) }}</td><td class="num">{{ c.n }}</td><td class="num">{{ c.pct|es }}</td>
-        <td class="bar-col"><span class="bar light" style="width: {{ c.pct }}%"></span></td></tr>
+      <tr class="{{ 'zero' if not c.n }}"><td class="sub">{{ c.categoria }}{{ ayuda(c.ayuda, c.categoria) }}</td><td class="num">{{ c.n }}</td><td class="num">{{ c.pct|es }}</td></tr>
       {% endfor %}
     </tbody>
     {% endfor %}
   </table>
+  <p class="nota"><i>Nota.</i> Cada frase recibe una sola categoría; en gris, las que no tienen
+    ninguna. Consensuales y subconsensuales según Kuhn y McPartland (1954).</p>
 </section>
 
-<div class="two-col">
-  <section class="card">
-    <h2>Referencias <small>{{ resumen.referencias.total }}</small></h2>
+<div class="pareja">
+  <section class="bloque">
+    <h2><span class="dim dim-referencias" aria-hidden="true"></span>Referencias <small>{{ resumen.referencias.total }}</small></h2>
+    <p class="titulo-tabla">Tabla 2. <i>Entidades mencionadas, por familia</i></p>
     {% if resumen.referencias.familias %}
     <table class="dist">
-      <thead><tr><th>Familia / subcategoría</th><th class="num">n</th><th class="num">% frases</th></tr></thead>
+      <thead><tr><th>Familia y subcategoría</th><th class="num">n</th><th class="num">% frases</th></tr></thead>
       {% for f in resumen.referencias.familias %}
       <tbody>
         <tr class="group"><th>{{ f.familia }}{{ ayuda(f.ayuda, f.familia) }}</th><td class="num">{{ f.n }}</td><td class="num">{{ f.pct_frases|es }}</td></tr>
@@ -64,25 +72,28 @@
     {% else %}<p class="empty">No se han encontrado referencias.</p>{% endif %}
   </section>
 
-  <section class="card">
-    <h2>Atributos <small>{{ resumen.atributos.total }}</small>{{ ayuda(ayuda_atributos, "Atributos") }}</h2>
+  <section class="bloque menor">
+    <h2><span class="dim dim-atributos" aria-hidden="true"></span>Atributos <small>{{ resumen.atributos.total }}</small></h2>
+    <p class="titulo-tabla">Tabla 3. <i>Adjetivos referidos a quien responde</i></p>
     {% if resumen.atributos.codigos %}
-    <ul class="chips">
-      {% for a in resumen.atributos.codigos %}
-      <li class="chip attr">{{ a.codigo }}{% if a.n > 1 %} <b>×{{ a.n }}</b>{% endif %}</li>
-      {% endfor %}
-    </ul>
+    <table class="atributos-tabla">
+      <thead><tr><th>Código</th><th class="num">n</th></tr></thead>
+      <tbody>
+        {% for a in resumen.atributos.codigos %}
+        <tr><td>{{ a.codigo|lower }}</td><td class="num">{{ a.n }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
     {% else %}<p class="empty">No se han encontrado atributos.</p>{% endif %}
+    <p class="nota"><i>Nota.</i> {{ ayuda_atributos }}</p>
   </section>
 </div>
 
-<section class="card">
+<section class="bloque">
   <h2>Indicadores</h2>
+  <p class="titulo-tabla">Tabla 4. <i>Índices de Calvo López (2024) calculados sobre tus respuestas</i></p>
   <table class="indicadores">
-    <caption>Índices de Calvo López (2024), calculados sobre tus respuestas.</caption>
-    <thead>
-      <tr><th>Indicador</th><th class="num">Valor</th><th>Cómo se lee</th></tr>
-    </thead>
+    <thead><tr><th>Indicador</th><th class="num">Valor</th><th>Lectura</th></tr></thead>
     <tbody>
       {% for i in resumen.indicadores %}
       <tr>
@@ -95,11 +106,12 @@
   </table>
 </section>
 
-<section class="card">
-  <h2>Análisis de cada frase</h2>
+<section class="bloque">
+  <h2>Frase a frase</h2>
+  <p class="titulo-tabla">Tabla 5. <i>Clasificación de cada respuesta y motivo</i></p>
   <div class="table-wrap">
   <table class="sentences">
-    <thead><tr><th>#</th><th>Frase</th><th>Sentido</th><th>Referencias</th><th>Atributos</th></tr></thead>
+    <thead><tr><th class="num">Núm.</th><th>Frase</th><th class="col-sentido">Sentido</th><th class="col-referencias">Referencias</th><th class="col-atributos">Atributos</th></tr></thead>
     <tbody>
     {% for f in frases %}
     <tr>
@@ -112,14 +124,12 @@
       </td>
       <td>
         {% for r in f.referencias %}
-        <span class="chip ref" title="{{ r.item }}">{{ r.familia }} › {{ r.subcategoria }} <i>“{{ r.texto }}”</i></span>
+        <span class="item" title="{{ r.item }}">{{ r.familia }}: {{ r.subcategoria|lower }} <i>«{{ r.texto }}»</i></span>
         {% else %}<span class="none">—</span>{% endfor %}
       </td>
       <td>
         {% for a in f.atributos %}
-        <span class="chip attr" title="{{ a.tipo }} · {{ a.item }}">{{ a.codigo }} <i>“{{ a.texto }}”</i>
-          {% for m in a.modificadores %}<span class="mod {{ m.direccion }}">{{ m.texto }}</span>{% endfor %}
-        </span>
+        <span class="item attr" title="{{ a.tipo }} · {{ a.item }}"><span class="codigo">{{ a.codigo|lower }}</span> <i>«{{ a.texto }}»</i>{% for m in a.modificadores %}<span class="mod {{ m.direccion }}">{{ m.texto }}</span>{% endfor %}</span>
         {% else %}<span class="none">—</span>{% endfor %}
       </td>
     </tr>
@@ -128,5 +138,10 @@
   </table>
   </div>
 </section>
+
 {% include "_aviso.html" %}
+{% endblock %}
+
+{% block pie %}
+{% include "_cita.html" %}
 {% endblock %}

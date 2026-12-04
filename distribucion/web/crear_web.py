@@ -92,7 +92,10 @@ def main():
 
     print("· Motor y páginas")
     shutil.copytree(FUENTE / "js", SALIDA / "js")
-    shutil.copy(FUENTE / "tst.html", SALIDA / "tst.html")
+    import app as flask_app
+    tst = (FUENTE / "tst.html").read_text(encoding="utf-8")
+    (SALIDA / "tst.html").write_text(tst.replace("{{FECHA_REVISION}}", flask_app.FECHA_REVISION),
+                                     encoding="utf-8")
     shutil.copy(BASE / "static" / "style.css", SALIDA / "css" / "style.css")
     shutil.copytree(BASE / "static" / "img", SALIDA / "img")
     shutil.copy(FUENTE / "LEEME.txt", SALIDA / "LEEME.txt")

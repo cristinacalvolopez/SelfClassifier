@@ -7,9 +7,12 @@ y abre http://127.0.0.1:5050 en el navegador.
 No guarda nada: las respuestas se clasifican en memoria y se muestran al momento.
 """
 
+import subprocess
 import sys
 import threading
 import webbrowser
+from datetime import date
+from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, url_for
 
@@ -18,6 +21,26 @@ from clasificador import classifier as motor
 from clasificador.classifier import Classifier
 
 N_LINES = 20
+RAIZ = Path(__file__).resolve().parent
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_revision():
+    """Fecha de la versión, para el pie: la del último commit o, sin repositorio (el zip
+    que se reparte), la del archivo de la app modificado más recientemente."""
+    try:
+        salida = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=RAIZ, timeout=5,
+                                capture_output=True, text=True, check=True).stdout.strip()
+        fecha = date.fromisoformat(salida)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        archivos = [RAIZ / "app.py"] + [f for carpeta in ("clasificador", "templates", "static", "data")
+                                        for f in (RAIZ / carpeta).rglob("*") if f.is_file()]
+        fecha = date.fromtimestamp(max(f.stat().st_mtime for f in archivos))
+    return f"{MESES[fecha.month - 1]} de {fecha.year}"
+
+
+FECHA_REVISION = fecha_revision()
 
 app = Flask(__name__)
 classifier = Classifier()
@@ -31,10 +54,21 @@ def numero_es(valor):
     return str(valor).replace(".", ",")
 
 
+NUMEROS = ["ninguna", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve",
+           "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete",
+           "dieciocho", "diecinueve", "veinte"]
+
+
+@app.template_filter("letras")
+def numero_en_letras(n):
+    """Cantidad de frases en letra, como se escribe en un texto: 3 -> «tres»."""
+    return NUMEROS[n] if 0 <= n < len(NUMEROS) else str(n)
+
+
 @app.context_processor
 def paginas_de_documentacion():
-    """Las tres páginas de documentación, para las pestañas y el pie."""
-    return {"paginas_doc": [
+    """Las tres páginas de documentación, para la navegación y el pie."""
+    return {"fecha_revision": FECHA_REVISION, "paginas_doc": [
         {"id": "saber", "url": url_for("saber_mas"), "nombre": "El test y el sistema",
          "descripcion": "Qué es el TST, por qué cuesta analizarlo y en qué consiste el "
                         "sistema de codificación de Escobar."},
@@ -53,7 +87,7 @@ def inicio():
 
 @app.get("/tst")
 def tst():
-    return render_template("tst.html", n_lines=N_LINES)
+    return render_template("tst.html", n_lines=N_LINES, pagina="tst")
 
 
 @app.get("/saber-mas")
@@ -110,7 +144,7 @@ def glosario_referencias():
 def results():
     answers = [request.form.get(f"r{i}", "") for i in range(1, N_LINES + 1)]
     if not any(a.strip() for a in answers):
-        return render_template("tst.html", n_lines=N_LINES,
+        return render_template("tst.html", n_lines=N_LINES, pagina="tst",
                                error="Escribe al menos una respuesta antes de terminar.")
     return render_template("resultados.html", **classifier.classify(answers),
                            ayudas_cifras=ayudas.CIFRAS, ayudas_sentido=ayudas.SENTIDO,

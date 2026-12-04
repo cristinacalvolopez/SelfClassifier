@@ -12,7 +12,7 @@
 
   for (var i = 1; i <= N_LINEAS; i++) {
     var li = document.createElement("li");
-    li.innerHTML = '<label class="num" for="r' + i + '">' + i + "</label>" +
+    li.innerHTML = '<label class="num" for="r' + i + '">' + i + ".</label>" +
       '<input id="r' + i + '" name="r' + i + '" type="text" autocomplete="off" placeholder="Soy…">';
     lineas.appendChild(li);
   }
@@ -55,6 +55,9 @@
     if (!clasificador) clasificador = new SC.Clasificador(SC.DICCIONARIOS);
     var datos = clasificador.clasificar(respuestas);
     resultados.innerHTML = SC.dibujarResultados(datos);
+    var pie = document.getElementById("pie-resultados");
+    pie.innerHTML = SC.CITA;
+    pie.hidden = false;
     cuestionario.hidden = true;
     resultados.hidden = false;
     window.scrollTo(0, 0);
