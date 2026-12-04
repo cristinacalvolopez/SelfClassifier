@@ -30,6 +30,8 @@ def fecha_revision():
     """Fecha de la versión, para el pie: la del último commit o, sin repositorio (el zip
     que se reparte), la del archivo de la app modificado más recientemente."""
     try:
+        if not (RAIZ / ".git").exists():   # sin git instalado, macOS pediría instalarlo
+            raise FileNotFoundError
         salida = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=RAIZ, timeout=5,
                                 capture_output=True, text=True, check=True).stdout.strip()
         fecha = date.fromisoformat(salida)

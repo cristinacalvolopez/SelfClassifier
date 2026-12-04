@@ -92,8 +92,6 @@ p { margin: 0 0 .8rem; }
 .dim-sentido { background: var(--sentido); }
 .dim-referencias { background: var(--referencias); }
 .dim-atributos { background: var(--atributos); }
-.dims { white-space: nowrap; }
-.dims .dim { width: .5rem; height: .5rem; margin-right: .25rem; }
 
 /* --- Botones ------------------------------------------------------------- */
 .cta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .8rem 1.4rem; margin: 1.4rem 0 .6rem; }
@@ -112,8 +110,12 @@ p { margin: 0 0 .8rem; }
 .tst-form { max-width: 54rem; }
 .lines {
   list-style: none; margin: 0; padding: .1rem 0 .8rem;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); column-gap: 2.6rem;
+  display: grid; column-gap: 2.6rem;
   border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule);
+}
+/* En pantalla ancha, dos columnas que se leen hacia abajo: 1-10 y 11-20 */
+@media (min-width: 761px) {
+  .lines { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(10, auto); grid-auto-flow: column; }
 }
 .lines li { display: flex; align-items: baseline; gap: .6rem; padding-top: .55rem; }
 .lines .num {
