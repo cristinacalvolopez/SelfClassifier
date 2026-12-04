@@ -6,9 +6,8 @@ Escobar: **sentido**, **referencias** y **atributos**.
 
 No guarda nada: las respuestas se clasifican en memoria y solo se muestran en pantalla.
 
-> **Los diccionarios no están en este repositorio.** El código (motor, reglas e interfaz)
-> es público. Los diccionarios son privados (ver [data/README.md](data/README.md)). Sin
-> ellos la aplicación arranca, pero no clasifica.
+> **Repositorio privado: contiene los diccionarios** (`data/`). Antes de hacerlo público
+> hay que quitarlos y borrarlos del historial: ver [data/README.md](data/README.md).
 
 ## Qué hace
 
@@ -31,7 +30,7 @@ No guarda nada: las respuestas se clasifican en memoria y solo se muestran en pa
    en orden, evasión, aspiración, creencia, preferencia, «sobre otros», relato y propiedad.
 4. Si no queda ninguna categoría, la frase es **evasión**.
 
-La cascada está documentada en [tst/sentido.py](tst/sentido.py).
+La cascada está documentada en [clasificador/sentido.py](clasificador/sentido.py).
 
 ### Sintaxis de WordStat que reproduce el motor
 
@@ -50,27 +49,37 @@ Gana la coincidencia más larga. Si un término está en dos categorías, cuenta
 ## Estructura
 
 ```
-├── app.py                   servidor web (Flask)
-├── tst/
-│   ├── wordstat.py          motor de búsqueda con la sintaxis de WordStat
-│   ├── classifier.py        reglas de las tres dimensiones y resumen
-│   ├── sentido.py           cascada de sentido
-│   └── ayudas.py            textos de ayuda
-├── templates/, static/      interfaz
-├── web_src/                 versión estática: motor en JavaScript y páginas
-├── crear_web.py             genera la versión estática (../web/)
-├── build_dictionaries.py    convierte los Excel de WordStat en data/*.json
-├── exportar_diccionarios.py exporta los diccionarios completos a Excel
-├── generar_nombres_ine.py   añade los nombres de pila del INE a las referencias
-├── crear_app.sh, macos/     genera la aplicación de macOS
-├── crear_paquete.sh, paquete/  paquete para compartir (Windows / Mac)
-├── data/                    diccionarios (no incluidos)
-└── tests/                   pruebas
+├── app.py                  servidor web (Flask): el punto de entrada
+├── requirements.txt
+│
+├── clasificador/           el motor
+│   ├── wordstat.py         búsqueda con la sintaxis de WordStat
+│   ├── classifier.py       reglas de las tres dimensiones y resumen
+│   ├── sentido.py          cascada de sentido
+│   └── ayudas.py           textos de ayuda
+├── templates/, static/     la interfaz (páginas, estilos, imágenes)
+├── data/                   los diccionarios (JSON + correcciones y adiciones en CSV)
+├── tests/                  pruebas
+│
+├── herramientas/           mantener los diccionarios
+│   ├── build_dictionaries.py     Excel de WordStat -> data/*.json
+│   ├── exportar_diccionarios.py  data/ -> Excel completos
+│   └── generar_nombres_ine.py    nombres de pila del INE -> referencias
+├── evaluacion/             validación y auditoría frente al corpus
+│
+└── distribucion/           formas de repartir la app
+    ├── mac/                app de macOS (crear_app.sh) y lanzador de Terminal
+    ├── paquete/            carpeta + .zip para Windows y Mac (crear_paquete.sh)
+    └── web/                versión estática en JavaScript (crear_web.py)
 ```
+
+Todo se ejecuta desde la raíz del proyecto. Lo que generan los scripts de `distribucion/`
+se escribe fuera del repositorio, en la carpeta superior (`../web/`, `../compartir/`,
+`../TST Clasificador.app`).
 
 ## Arrancar
 
-Necesitas Python 3.9 o superior y los diccionarios en `data/`.
+Necesitas Python 3.9 o superior.
 
 ```bash
 python3 -m venv .venv
@@ -80,9 +89,15 @@ python3 -m venv .venv
 
 Otras formas de distribuirla:
 
-- `./crear_app.sh` genera una aplicación de macOS.
-- `./crear_paquete.sh` genera una carpeta y un .zip con lanzador para Windows y Mac.
-- `.venv/bin/python crear_web.py` genera un sitio estático que clasifica en el navegador.
+- `distribucion/mac/crear_app.sh` genera una aplicación de macOS.
+- `distribucion/mac/iniciar.command`: doble clic para arrancarla desde Terminal.
+- `distribucion/paquete/crear_paquete.sh` genera una carpeta y un .zip con lanzador para
+  Windows y Mac.
+- `.venv/bin/python distribucion/web/crear_web.py` genera un sitio estático que clasifica
+  en el navegador.
+
+Para cambiar los diccionarios: edita los Excel y ejecuta
+`.venv/bin/python herramientas/build_dictionaries.py`.
 
 > **Atención:** la versión estática y los paquetes **llevan dentro los diccionarios**.
 > Quien los reciba o visite la web puede leerlos. No los publiques (por ejemplo, en
@@ -97,7 +112,7 @@ Otras formas de distribuirla:
 ```
 
 Las pruebas del motor (sintaxis de WordStat) funcionan sin diccionarios. Las de
-clasificación se saltan si `data/` está vacía.
+clasificación se saltan si `data/` no tiene los diccionarios.
 
 ## Autoría y referencias
 

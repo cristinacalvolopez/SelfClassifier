@@ -1,7 +1,7 @@
 """Clasificación de respuestas al TST en sentido, referencias y atributos.
 
 Los tres diccionarios marcan cada frase (como hace WordStat) y la combinación de las
-tres dimensiones se resuelve como en el proceso original en Stata: ver tst/sentido.py
+tres dimensiones se resuelve como en el proceso original en Stata: ver clasificador/sentido.py
 (Process_old/Elaboracion/1a.CreacionSentido.do). Criterios de las categorías: tesis de
 Calvo López, §9.3 y §11.3.
 

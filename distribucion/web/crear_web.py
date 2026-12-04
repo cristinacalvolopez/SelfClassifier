@@ -8,7 +8,7 @@ cual a un servidor (o abrir index.html con doble clic).
 
   - data/diccionarios.js  los tres diccionarios, ya con correcciones y adiciones
   - data/ayudas.js        los textos de los cuadros de ayuda
-  - js/                   el motor traducido a JavaScript (web_src/js)
+  - js/                   el motor traducido a JavaScript (distribucion/web/js)
   - index.html, tst.html, saber-mas.html, categorias.html, autoria.html, css/, img/
 """
 
@@ -17,14 +17,14 @@ import re
 import shutil
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[2]      # raíz del proyecto
 SALIDA = BASE.parent / "web"
-FUENTE = BASE / "web_src"
+FUENTE = Path(__file__).resolve().parent        # distribucion/web
 
 import sys  # noqa: E402
 
 sys.path.insert(0, str(BASE))
-from tst import ayudas, classifier  # noqa: E402
+from clasificador import ayudas, classifier  # noqa: E402
 
 
 def escribir_diccionarios():

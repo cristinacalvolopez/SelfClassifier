@@ -1,9 +1,9 @@
-# --- Diccionarios: privados, NO se publican -------------------------------------
-# Excel convertidos, correcciones, adiciones y listas de nombres
-data/*
-!data/README.md
-# Scripts de evaluación: contienen entradas de diccionario y leen el corpus privado
-evaluacion/
+# --- Diccionarios -----------------------------------------------------------------
+# data/ y evaluacion/*.py SÍ se guardan mientras el repositorio sea PRIVADO.
+# Antes de hacerlo público hay que quitarlos y borrarlos del historial (ver data/README.md).
+
+# Caché de evaluación: frases del corpus de participantes, nunca se sube
+evaluacion/cache/
 # Salidas que incrustan los diccionarios
 web/
 compartir/

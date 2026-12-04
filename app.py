@@ -13,9 +13,9 @@ import webbrowser
 
 from flask import Flask, jsonify, render_template, request, url_for
 
-from tst import ayudas
-from tst import classifier as motor
-from tst.classifier import Classifier
+from clasificador import ayudas
+from clasificador import classifier as motor
+from clasificador.classifier import Classifier
 
 N_LINES = 20
 

@@ -24,5 +24,5 @@ CONTENIDO
   data/             los tres diccionarios y los textos de ayuda
 
 PARA REGENERARLO
-  Desde tst_app/:  .venv/bin/python crear_web.py
-  El código fuente de las páginas y del motor está en tst_app/web_src/.
+  Desde la raíz del proyecto:  .venv/bin/python distribucion/web/crear_web.py
+  El código fuente de las páginas y del motor está en distribucion/web/.

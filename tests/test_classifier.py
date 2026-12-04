@@ -1,7 +1,7 @@
 import pytest
 
-from tst.classifier import DATA_DIR, Classifier
-from tst.wordstat import Dictionary, Unit
+from clasificador.classifier import DATA_DIR, Classifier
+from clasificador.wordstat import Dictionary, Unit
 
 
 def find_codes(entries, text):

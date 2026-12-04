@@ -1,7 +1,7 @@
 """Convierte los diccionarios de WordStat exportados a Excel (.xls) en JSON.
 
 Uso:
-    .venv/bin/python build_dictionaries.py
+    .venv/bin/python herramientas/build_dictionaries.py
 
 Lee los tesauros de diccionarios_excel/ (o, si no existe, de ../Dictionaries)
 y escribe data/<dimension>.json. Si editas los Excel, vuelve a ejecutar este script.
@@ -13,6 +13,8 @@ from pathlib import Path
 import xlrd
 
 BASE = Path(__file__).resolve().parent
+if not (BASE / "app.py").exists():   # en el repo están en herramientas/; en el paquete, junto a app.py
+    BASE = BASE.parent
 DICT_DIR = BASE / "diccionarios_excel"
 if not DICT_DIR.is_dir():
     DICT_DIR = BASE.parent / "Dictionaries"

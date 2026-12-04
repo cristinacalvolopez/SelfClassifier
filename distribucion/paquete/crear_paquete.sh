@@ -1,24 +1,24 @@
 #!/bin/bash
 # Crea ../compartir/TST_Clasificador (+ .zip) para enseñar la app en Windows o Mac.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."   # raíz del proyecto
 
 OUT_DIR="../compartir"
 PKG="$OUT_DIR/TST_Clasificador"
 
 if [ -x .venv/bin/python ]; then
   echo "· Convirtiendo diccionarios"
-  .venv/bin/python build_dictionaries.py
+  .venv/bin/python herramientas/build_dictionaries.py
   echo "· Exportando los diccionarios completos"
-  .venv/bin/python exportar_diccionarios.py >/dev/null
+  .venv/bin/python herramientas/exportar_diccionarios.py >/dev/null
 fi
 
 echo "· Copiando archivos"
 rm -rf "$PKG" "$OUT_DIR/TST_Clasificador.zip"
 mkdir -p "$PKG/diccionarios_excel" "$PKG/diccionarios_completos"
-cp app.py build_dictionaries.py "$PKG/"
-cp -R tst templates static data tests "$PKG/"
-cp paquete/LEEME.txt paquete/INICIAR_WINDOWS.bat paquete/iniciar_mac.command "$PKG/"
+cp app.py herramientas/build_dictionaries.py "$PKG/"
+cp -R clasificador templates static data tests "$PKG/"
+cp distribucion/paquete/LEEME.txt distribucion/paquete/INICIAR_WINDOWS.bat distribucion/paquete/iniciar_mac.command "$PKG/"
 printf 'flask>=3.0\nxlrd>=2.0\npytest>=8.0\n' > "$PKG/requirements.txt"
 cp ../Dictionaries/Atributos_tesauro10.xls ../Dictionaries/teasauroReferencias5.xls \
    ../Dictionaries/T_SENTIDO_CORRECTO_1.xls "$PKG/diccionarios_excel/"

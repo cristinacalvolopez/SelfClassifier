@@ -1,6 +1,6 @@
 """Exporta los tres diccionarios tal y como los usa la aplicación.
 
-    .venv/bin/python exportar_diccionarios.py
+    .venv/bin/python herramientas/exportar_diccionarios.py
 
 Escribe ../Dictionaries/diccionarios_new/ con un Excel por dimensión, ya con las
 correcciones y las adiciones aplicadas, en el mismo formato de columnas que los originales
@@ -18,11 +18,11 @@ from openpyxl import Workbook
 from openpyxl.styles import Font
 from openpyxl.utils import get_column_letter
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 SALIDA = BASE.parent / "Dictionaries" / "diccionarios_new"
 
 sys.path.insert(0, str(BASE))
-from tst import classifier  # noqa: E402
+from clasificador import classifier  # noqa: E402
 
 ORIGINALES = {
     "atributos": "Atributos_tesauro10.xls",
@@ -107,7 +107,7 @@ def main():
         "DICCIONARIOS ACTUALIZADOS",
         "=========================",
         "",
-        f"Generados el {date.today():%d/%m/%Y} con tst_app/exportar_diccionarios.py.",
+        f"Generados el {date.today():%d/%m/%Y} con herramientas/exportar_diccionarios.py.",
         "",
         "Son los tres diccionarios tal y como los usa SelfClassifier: parten de los Excel",
         "originales de la carpeta Dictionaries y llevan aplicadas las correcciones y las",
@@ -158,7 +158,7 @@ def main():
         "",
         "PARA REGENERARLOS",
         "",
-        "  cd tst_app && .venv/bin/python exportar_diccionarios.py",
+        "  .venv/bin/python herramientas/exportar_diccionarios.py",
     ]
     (SALIDA / "LEEME.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8")
     print(f"✓ {SALIDA}")

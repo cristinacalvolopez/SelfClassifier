@@ -115,8 +115,8 @@ las respuestas.
  INICIAR_WINDOWS.bat     lanzador para Windows
  iniciar_mac.command     lanzador para Mac
  app.py                  servidor web local
- tst\wordstat.py         motor de búsqueda con la sintaxis de WordStat
- tst\classifier.py       reglas de las tres dimensiones y resumen
+ clasificador\wordstat.py motor de búsqueda con la sintaxis de WordStat
+ clasificador\classifier.py reglas de las tres dimensiones y resumen
  data\                   diccionarios convertidos a JSON
  diccionarios_excel\     diccionarios originales (.xls)
  build_dictionaries.py   convierte los Excel en JSON

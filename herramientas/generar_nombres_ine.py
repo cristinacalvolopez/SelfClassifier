@@ -20,7 +20,7 @@ y escribe data/adiciones_referencias_nombres.csv. Decisiones:
 - Se excluyen los que ya son una entrada de una sola palabra en otra categoría de algún
   diccionario (un adjetivo, un gentilicio…).
 
-Uso:  .venv/bin/python generar_nombres_ine.py   (después, crear_web.py y crear_app.sh)
+Uso:  .venv/bin/python herramientas/generar_nombres_ine.py   (después, regenera la web o la app)
 """
 import csv
 import json
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 FUENTE = BASE.parent / "Dictionaries" / "fuentes" / "INE_nombres_por_edad_media_2025.xlsx"
 SALIDA = BASE / "data" / "adiciones_referencias_nombres.csv"
 RUTA = "REFERENCIA|BIOSOCIAL|NOMBRE"
