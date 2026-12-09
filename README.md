@@ -59,32 +59,39 @@ entorno la primera vez y abre la aplicación.
 
 ## Cómo se usa
 
-1. **Portada.** Explica qué es el test. Pulsa **«Comenzar TST»**.
-2. **Cuestionario.** Hay veinte líneas para responder a «¿quién soy yo?». Escribe lo
-   primero que se te ocurra, en el orden en que se te ocurra.
+1. **Portada.** Explica qué es el test. Pulsa **«Comenzar el cuestionario»**.
+2. **Cuestionario.** Hay veinte líneas para responder a «¿quién soy yo?», en dos columnas
+   (1-10 y 11-20). Escribe lo primero que se te ocurra, en el orden en que se te ocurra.
    - `Enter` pasa a la línea siguiente, no envía el cuestionario.
    - No hace falta rellenar las veinte.
    - Pulsa **«He acabado»** cuando quieras terminar.
 3. **Resultados.** Aparecen al momento. Desde ahí puedes **responder de nuevo** o abrir
    las páginas de consulta.
-4. **Páginas de consulta.** Están enlazadas en todas las pantallas:
+4. **Páginas de consulta.** Están en la barra de arriba de todas las pantallas:
    - **El test y el sistema:** qué es el TST y en qué consiste la codificación de Escobar.
    - **Las categorías:** glosario de todos los códigos.
    - **Autoría y contacto.**
 
-Junto a cada cifra y cada categoría hay un **icono de ayuda (?)** que explica qué significa.
+Junto a cada categoría e indicador hay un **icono de ayuda (?)** que explica qué significa.
+El pie de página muestra la fecha de la versión: la del último commit o, en las copias sin
+repositorio (el .zip y la app de macOS), la de cuando se generaron.
 
 ## Cómo leer los resultados
 
-La página de resultados tiene cinco bloques.
+La página de resultados empieza con un resumen en texto (cuántas frases, cuántas son
+consensuales y subconsensuales, cuántas tienen referencias y atributos) junto a la figura
+del sistema tridimensional. Después vienen cinco tablas numeradas.
 
-| Bloque | Qué muestra |
+| Tabla | Qué muestra |
 |---|---|
-| **Cifras** | número de frases, % de consensuales y subconsensuales, % de frases con atributo y con referencia |
-| **Sentido** | cuántas frases hay en cada grupo y categoría (n y %) |
-| **Referencias** y **Atributos** | a qué se refieren las frases (familia y subcategoría) y qué atributos aparecen |
-| **Indicadores** | diferenciación, complejidad, objetividad, anclaje (primario y secundario) y atribución |
-| **Análisis de cada frase** | la clasificación de cada respuesta y el **motivo** |
+| **1. Sentido** | cuántas frases hay en cada grupo y categoría (n y %) |
+| **2. Referencias** | a qué se refieren las frases (familia y subcategoría) |
+| **3. Atributos** | qué atributos aparecen y cuántas veces |
+| **4. Indicadores** | diferenciación, complejidad, objetividad, anclaje (primario y secundario) y atribución |
+| **5. Frase a frase** | la clasificación de cada respuesta y el **motivo** |
+
+Los colores marcan las tres dimensiones, como en el logo: ámbar el sentido, verde las
+referencias y azul los atributos.
 
 **Categorías de sentido**
 
