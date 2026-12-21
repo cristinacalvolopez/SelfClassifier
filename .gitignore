@@ -1,6 +1,8 @@
 # --- Diccionarios -----------------------------------------------------------------
-# data/ y evaluacion/*.py SÍ se guardan mientras el repositorio sea PRIVADO.
-# Antes de hacerlo público hay que quitarlos y borrarlos del historial (ver data/README.md).
+# Los diccionarios y los scripts de evaluación NO se suben: el repositorio es público.
+data/*
+!data/README.md
+evaluacion/
 
 # Caché de evaluación: frases del corpus de participantes, nunca se sube
 evaluacion/cache/

@@ -8,8 +8,9 @@ SelfClassifier es una aplicación web que clasifica automáticamente las respues
 **referencias** y **atributos**. Usa los diccionarios desarrollados y validados en
 Calvo López (2024) y, para cada frase, explica qué entrada o regla decidió la clasificación.
 
-> **Repositorio privado: contiene los diccionarios** (`data/`). Antes de hacerlo público
-> hay que quitarlos y borrarlos del historial: ver [data/README.md](data/README.md).
+> **Los diccionarios no se incluyen en este repositorio.** Son obra de la autora y se
+> reservan todos los derechos sobre ellos: ver [data/README.md](data/README.md). Sin ellos
+> el código se puede leer y probar el motor, pero la aplicación no clasifica.
 
 ---
 
@@ -168,7 +169,6 @@ Los diccionarios originales son los Excel de WordStat. La app los usa convertido
 | Convertir los Excel en `data/*.json` | `.venv/bin/python herramientas/build_dictionaries.py` |
 | Exportar los diccionarios completos a Excel | `.venv/bin/python herramientas/exportar_diccionarios.py` |
 | Añadir los nombres de pila del INE | `.venv/bin/python herramientas/generar_nombres_ine.py` |
-| Comprobar que la web clasifica igual que Python | `.venv/bin/python evaluacion/comparar_js_python.py jxa` |
 
 Cada CSV de `data/` indica el motivo de cada cambio. Después de modificar los
 diccionarios, reinicia la app y vuelve a generar lo que compartas.
@@ -212,11 +212,10 @@ Gana la coincidencia más larga. Si un término está en dos categorías, cuenta
 │   ├── sentido.py          cascada de sentido
 │   └── ayudas.py           textos de ayuda
 ├── templates/, static/     la interfaz (páginas, estilos, imágenes)
-├── data/                   los diccionarios (JSON + correcciones y adiciones en CSV)
+├── data/                   los diccionarios (no se incluyen en el repositorio)
 ├── tests/                  pruebas
 │
 ├── herramientas/           mantener los diccionarios
-├── evaluacion/             validación y auditoría frente al corpus
 │
 └── distribucion/           formas de repartir la app
     ├── mac/                app de macOS y lanzador de Terminal
