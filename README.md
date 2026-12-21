@@ -8,9 +8,12 @@ SelfClassifier es una aplicación web que clasifica automáticamente las respues
 **referencias** y **atributos**. Usa los diccionarios desarrollados y validados en
 Calvo López (2024) y, para cada frase, explica qué entrada o regla decidió la clasificación.
 
+**Úsala en línea: <https://sociocav.usal.es/me/TST/>**
+
 > **Los diccionarios no se incluyen en este repositorio.** Son obra de la autora y se
 > reservan todos los derechos sobre ellos: ver [data/README.md](data/README.md). Sin ellos
-> el código se puede leer y probar el motor, pero la aplicación no clasifica.
+> el código se puede leer y probar el motor, pero la aplicación no clasifica. Para
+> usarla, entra en la versión en línea.
 
 ---
 
